@@ -79,6 +79,15 @@ app.use((req, res, next) => {
 // Static uploads directory
 app.use("/uploads", express.static(path.resolve(__dirname, UPLOAD_DIR)));
 
+// Root probe endpoint (prevents Render/platform root health checks from logging 404)
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    service: "Arogya Guard Backend",
+    healthCheck: "/api/health-check",
+  });
+});
+
 // Health-check endpoint
 app.get("/api/health-check", (req, res) => {
   const dbStatus = getDatabaseStatus();

@@ -12,8 +12,13 @@ const readCookie = (name) => {
   return match ? decodeURIComponent(match[2]) : null;
 };
 
+const DEFAULT_PROD_API_URL = "https://arogya-guard.onrender.com/api";
+export const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? DEFAULT_PROD_API_URL : "http://localhost:5000/api");
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  baseURL: API_BASE_URL,
   withCredentials: true,
   xsrfCookieName: "XSRF-TOKEN",
   xsrfHeaderName: "X-XSRF-TOKEN",

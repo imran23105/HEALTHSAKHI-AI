@@ -1,4 +1,4 @@
-import api from "./api";
+import api, { API_BASE_URL } from "./api";
 
 export const fetchReminders = async (params = {}) => {
   const { data } = await api.get("/reminders", { params });
@@ -28,6 +28,5 @@ export const deleteReminder = async (id) => {
 };
 
 export const getReminderIcsUrl = (id) => {
-  const base = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-  return `${base}/reminders/${id}/ics`;
+  return `${API_BASE_URL}/reminders/${id}/ics`;
 };
