@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, LogOut, Menu } from "lucide-react";
+import { LogOut, Menu } from "lucide-react";
 import AdminSidebar, { ADMIN_NAV_ITEMS } from "../components/admin/AdminSidebar";
 import { Badge, Button, notify } from "../components/common";
 import useAuth from "../hooks/useAuth";
@@ -51,10 +51,6 @@ export default function AdminLayout() {
             </div>
 
             <div className="flex items-center gap-2.5">
-              <Button to="/dashboard" variant="outline" size="sm" leftIcon={ArrowLeft}>
-                <span className="hidden sm:inline">User Dashboard</span>
-                <span className="sm:hidden">User</span>
-              </Button>
               <Button variant="ghost" size="sm" leftIcon={LogOut} onClick={handleLogout}>
                 <span className="hidden sm:inline">Logout</span>
               </Button>
