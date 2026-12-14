@@ -25,16 +25,17 @@ export default function LoginPage() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [apiError, setApiError] = useState("");
 
-  const { isAuthenticated, login, authLoading } = useAuth();
+  const { user, isAuthenticated, login, authLoading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectTo = location.state?.from?.pathname || "/dashboard";
+  const fromPath = location.state?.from?.pathname;
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate("/dashboard", { replace: true });
+      const target = fromPath || (user?.role === "admin" ? "/admin" : "/dashboard");
+      navigate(target, { replace: true });
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, user, fromPath, navigate]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -52,9 +53,11 @@ export default function LoginPage() {
 
     setFieldErrors({});
     try {
-      await login(parsed.data);
+      const response = await login(parsed.data);
       notify.success("Signed in successfully");
-      navigate(redirectTo, { replace: true });
+      const target =
+        fromPath || (response?.user?.role === "admin" ? "/admin" : "/dashboard");
+      navigate(target, { replace: true });
     } catch (err) {
       const msg = getApiErrorMessage(err);
       setApiError(msg);
